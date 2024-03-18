@@ -18,5 +18,13 @@ https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32
 
 ## 기본 세팅
 
-1. 보드매니저에서 ESP32를 다운 받습니다. 
+1. 보드매니저에서 ESP32를 검색하고 install 합니다.
+![image](https://github.com/202010112/hansei-web/assets/117960031/bb1a48ed-5f3d-49d9-a90c-987dacb42d58)
 
+2. 컴퓨터와 ESP32를 연결합니다.
+
+3. 보드 선택에서 ESP32를 선택합니다.
+
+![image](https://github.com/202010112/hansei-web/assets/117960031/26b9f4dc-f0d3-4265-8277-bffe728775aa)
+
+4. 완료!
