@@ -1,6 +1,7 @@
 # 목차
-1. 아두이노 설치
-2. 기본 세팅
+### 1. 아두이노 설치
+### 2. 기본 세팅
+### 3. 내부 LED 점멸 실습
 
 
 ## 아두이노 설치
@@ -28,3 +29,25 @@ https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32
 ![image](https://github.com/202010112/hansei-web/assets/117960031/26b9f4dc-f0d3-4265-8277-bffe728775aa)
 
 4. 완료!
+
+## 내부 LED 점멸 실습
+
+1. 사용할 코드는 아래와 같다.
+
+`int LED_BUILTIN = 2; 
+
+void setup() { 
+
+pinMode(LED_BUILTIN, OUTPUT);
+
+}
+
+void loop() { 
+
+delay(1000); 
+
+digitalWrite(LED_BUILTIN, LOW);   
+
+delay(1000);
+
+}`
