@@ -5,4 +5,4 @@
 ***
 [1주차_스마트 디바이스 개요](https://github.com/202010112/hansei-web/wiki/1%EC%A3%BC%EC%B0%A8_%EC%8A%A4%EB%A7%88%ED%8A%B8-%EB%94%94%EB%B0%94%EC%9D%B4%EC%8A%A4)
 
-2주차_ 실습- LED 조작
+[2주차_ 실습- LED 조작](https://github.com/202010112/hansei-web/wiki/2%EC%A3%BC%EC%B0%A8_-%EC%8B%A4%EC%8A%B5%E2%80%90-LED-%EC%A1%B0%EC%9E%91)
