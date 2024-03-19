@@ -32,13 +32,14 @@ https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32
 
 ## 내부 LED 점멸 실습
 
-1. 사용할 코드는 아래와 같다.
+1. 사용할 코드는 아래와 같습니다.
 
 `int LED_BUILTIN = 2; 
 
 void setup() { 
 
 pinMode(LED_BUILTIN, OUTPUT);
+
 
 }
 
@@ -51,3 +52,14 @@ digitalWrite(LED_BUILTIN, LOW);
 delay(1000);
 
 }`
+
+
+2. -> 버튼을 누르면 정상 작동됩니다.
+
+![image](https://github.com/202010112/hansei-web/assets/117960031/beff72c0-e269-4790-b759-3e4613bb74ea)
+
+
+
+
+https://github.com/202010112/hansei-web/assets/117960031/2011fb46-eaae-4475-9c86-676e3b855b85
+
