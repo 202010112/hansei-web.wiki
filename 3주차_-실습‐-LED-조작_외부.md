@@ -87,22 +87,21 @@ PWM은 신호의 비율을 표시하는 데에 Duty Cycle(듀티 사이클)을 �
 
 이후 아래 있는 코드를 입력해줍니다.
 
-`const int ledPin = 4;
-
+``` 
+const int ledPin = 4;
 void setup(){
-
     pinMode(ledPin,OUTPUT);
-
 }
 
 void loop(){
-
     digitalWrite(ledPin, HIGH);
     delay(1000);
     digitalWrite(ledPin,LOW);
     delay(1000);
+}
+```
 
-}`
+
 
 이후 실행을 누르면 LED가 깜빡이는 것을 볼 수 있습니다. 
 
@@ -115,30 +114,23 @@ https://github.com/202010112/hansei-web/assets/117960031/f06ceafa-fb1a-4974-93d1
 이번에는 LED가 서서히 밝아지고 줄어드는 코드를 짜봅시다.
 회로는 위와 동일하게 연결한 뒤, 아래 코드를 입력해줍니다.
 
-`const int ledPin = 4 ;
-
+```const int ledPin = 4 ;
 void setup() {
-
   pinMode(ledPin,OUTPUT);
-
 }
 
 void loop() {
-
   for (int i = 0; i<=255; i++){
-
     analogWrite(ledPin, i);
     delay(15);
-
   }
 
   for (int i= 255; i>=0 ; i--) {
-
     analogWrite(ledPin,i);
     delay(15);
-
   }
-}`
+}
+```
 
 이후 출력하면 아래 영상처럼 나옵니다.
 
@@ -157,6 +149,8 @@ https://github.com/202010112/hansei-web/assets/117960031/1416da6a-5d0f-4159-a8ea
 
 
 이후 아래 코드를 입력합니다.
+
+```
 const int buttonPin = 33; 
 const int ledPin = 4; 
 int buttonState = 0; 
@@ -167,7 +161,6 @@ void setup() {
 }
 
 void loop() {
-
   buttonState = digitalRead(buttonPin);
   if(buttonState == LOW) {
     digitalWrite(ledPin, HIGH);
@@ -175,6 +168,7 @@ void loop() {
     digitalWrite(ledPin, LOW);
   }                  
 }
+```
 
 
 
@@ -196,7 +190,8 @@ https://github.com/202010112/hansei-web/assets/117960031/024e987a-27d8-4adb-afba
 
 코드는 아래와 같습니다.
 
-`const int potPin = 34;
+```
+const int potPin = 34;
 const int ledPin= 4;
 int potValue = 0;
 
@@ -209,7 +204,8 @@ void loop() {
   potValue = analogRead(potPin);
   analogWrite(ledPin, map(potValue,0,4095,0,255));
   delay(500);
-}`
+} 
+```
 
 출력 시 결과입니다.
 
