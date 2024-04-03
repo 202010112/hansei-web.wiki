@@ -1,5 +1,8 @@
 # 목차
 
+https://youtu.be/nCs6IJJbuuI?si=w-DdXV40qy5r5sBV
+이것도 요약해서 넣기 
+
 
 ***
 ### Server
@@ -131,7 +134,7 @@ DHCP(동적 호스트 구성 프로토콜)는 서버가 클라이언트에 IP �
 
 1. 노트북과 ESP32-dekit를 연결합니다.
 
-2. 노트북을 Wi-Fi에 연결 후 아래 코드를 실행합니다.
+2. 노트북을 코드에 적힌 것과 같은 Wi-Fi에 연결 후 아래 코드를 실행합니다.
 
 <details>
     <summary>자세히</summary>
@@ -229,7 +232,11 @@ void loop() {
 ### LED 제어 웹 서버
 
 
-코드입니다.
+1. 라이브러리에서 ESPAsyncWebSrv 를 찾아 다운받아줍니다.
+
+![image](https://github.com/202010112/hansei-web/assets/117960031/31358248-718c-4490-931d-39f5af65ee49)
+
+2. 노트북을 코드에 적힌 것과 같은 Wi-Fi에 연결 후 아래 코드를 실행합니다.
 ssid와 password는 esp32와 노트북에 연결된 Wi-Fi의 ssid와 password를 입력해주시면 됩니다.
 
 
@@ -364,11 +371,9 @@ void loop() {
 </details>
 
 
-### 문제
+3. 시리얼 모니터에 나온 IP 주소를 입력합니다.
 
-1. AsyncTCP.h: No such file or directory 오류가 떴습니다.
+![image](https://github.com/202010112/hansei-web/assets/117960031/40e844db-eccc-40e2-9036-a48cb58fa984)
 
-> 해결 시도
 
-[해당 사이트](https://github.com/me-no-dev/AsyncTCP)에서 AsyncTCP.h를 다운받았지만 해결되지 않았습니다. 
 
