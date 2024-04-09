@@ -11,4 +11,4 @@
 
 [4주차_블루투스 통신 실습](https://github.com/202010112/hansei-web/wiki/4%EC%A3%BC%EC%B0%A8_%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4-%ED%86%B5%EC%8B%A0-%EC%8B%A4%EC%8A%B5)
 
-[5주차_Web서버] (https://github.com/202010112/hansei-web/wiki/5%EC%A3%BC%EC%B0%A8_Web-Server)
+[5주차_Web Server](https://github.com/202010112/hansei-web/wiki/5%EC%A3%BC%EC%B0%A8_Web-Server)
