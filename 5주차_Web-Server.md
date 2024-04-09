@@ -1,7 +1,5 @@
 # 목차
 
-https://youtu.be/nCs6IJJbuuI?si=w-DdXV40qy5r5sBV
-이것도 요약해서 넣기 
 
 
 ***
@@ -12,6 +10,9 @@ https://youtu.be/nCs6IJJbuuI?si=w-DdXV40qy5r5sBV
 
 > 종류
 
+### Wed과 인터넷의 차이
+
+> 팀 버너스리
 
 ### IDC
 
@@ -29,9 +30,7 @@ https://youtu.be/nCs6IJJbuuI?si=w-DdXV40qy5r5sBV
 ### 실습
 > 간단한 웹 서버 제작
 
-> LED 제어 웹 서버
-
-> BLE 방식 데이터 송수신
+> HTML 이용 
 
 
 ***
@@ -49,6 +48,8 @@ https://youtu.be/nCs6IJJbuuI?si=w-DdXV40qy5r5sBV
 서버는 사용자(클라이언트)의 요청에 의하여 서비스를 합니다. 이와 같이 구성된 시스템을 클라이언트-서버 시스템이라고 하며, 이는 하나 이상의 응용 프로그램을 상호 협력적인 환경에서 운용하는 분산처리 형태를 의미합니다. 즉, 서비스를 요청하는 클라이언트와 클라이언트의 요청을 처리하는 서버와의 협동작업을 통해서 사용자가 원하는 결과를 얻는 처리 방식이 클라이언트-서버 시스템입니다.
 
 클라이언트의 수가 5~20대 정도인 소규모 LAN의 경우에는 한 대의 서버로 충분히 모든 서비스를 소화할 수 있지만, 대규모 LAN의 경우에는 여러 대의 서버를 배치하고, 파일 관리는 파일 서버, 프린터 제어는 프린터 서버, 인터넷 등의 외부와의 교환은 통신 서버가 담당하는 등 각각 역할을 세분화합니다.
+
+
 
 ### 운영체제
 
@@ -91,6 +92,18 @@ https://youtu.be/nCs6IJJbuuI?si=w-DdXV40qy5r5sBV
 
 
 데이터베이스 서버는 데이터베이스에 연결할 수 있도록 해주는 서버입니다.
+
+
+## Web
+
+인터넷과 웹은 엄연히 다른 말입니다. 인터넷 안에 웹이 포함됩니다. 인터넷의 운영체제의 위에서 돌아가는 것이 웹이고, 쉬운 말로 하자면 인터넷이란 도시 위에 세워진 집 한 채가 웹이라고 할 수 있습니다.
+
+>팀 버너스리
+웹은 팀 버너스리가 만들었습니다. 그는 1989년 월드 와이드 웹의 하이퍼텍스트 시스템을 고안하여 개발했고, 인터넷의 기반을 닦은 여러 공로로 웹의 아버지라고 불리는 인물 중 하나입니다.
+
+URL, HTTP, HTML 최초 설계와 구현도 CERN 시절에 동료였던 로베르 카이오(Robert Cailliau) 등과 함께 그가 주도했습니다.
+
+
 
 ## IDC
 
@@ -228,17 +241,12 @@ void loop() {
 노트북과 ESP32가 같은 Wi-Fi를 사용하지 않아 일어난 일이었습니다.
 같은 Wi-Fi를 사용하니 무사히 연결되었습니다.
 
+### HTML 이용
 
-### LED 제어 웹 서버
+HTML을 이용하여 서버의 화면을 바꿔봅니다. 
+위에 잇는 코드에서는 text/plain을 사용하여 응답을 보내므로, 응답 형식을 text/html로 변경하였습니다.
 
-
-1. 라이브러리에서 ESPAsyncWebSrv 를 찾아 다운받아줍니다.
-
-![image](https://github.com/202010112/hansei-web/assets/117960031/31358248-718c-4490-931d-39f5af65ee49)
-
-2. 노트북을 코드에 적힌 것과 같은 Wi-Fi에 연결 후 아래 코드를 실행합니다.
-ssid와 password는 esp32와 노트북에 연결된 Wi-Fi의 ssid와 password를 입력해주시면 됩니다.
-
+아래가 수정된 코드입니다. 
 
 <details>
     <summary>자세히</summary>
@@ -246,134 +254,57 @@ ssid와 password는 esp32와 노트북에 연결된 Wi-Fi의 ssid와 password를
 <!-- summary 아래 한칸 공백 두고 내용 삽입 -->
 
 ```
-// Import required libraries
 #include <WiFi.h>
-#include <AsyncTCP.h>
-#include <ESPAsyncWebSrv.h>
+#include <WebServer.h>
 
-// Replace with your network credentials
 const char* ssid = "Lim";
 const char* password = "urcg4238";
 
-// 현재 출력 상태를 저장하는 보조 변수
-String output2State = "off";
+WebServer server(80);
 
-// GPIO 핀에 출력 변수 할당
-const int output2 = 2;
+void handleRoot() {
+  String html = "<!DOCTYPE html><html><head>";
+  html += "<style>body { font-family: Arial, sans-serif; background-color: #f0f0f0; color: #9195ff; }</style>";
+  html += "</head><body>";
+  html += "<h1>Hello from ESP32!</h1>";
+  html += "<p>This is a sample webpage served from ESP32.</p>";
+  html += "</body></html>";
 
-// Create AsyncWebServer object on port 80
-AsyncWebServer server(80);
-
-const char index_html[] PROGMEM = R"rawliteral(
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="data:,">
-  <style>
-    html { font-family: Helvetica; display: inline-block; 
-            margin: 0px auto; text-align: center; }
-    .button { background-color: #4CAF50; border: none; 
-              color: white; padding: 16px 40px; text-decoration: none; 
-              font-size: 30px; margin: 2px; cursor: pointer; }
-    .button2 { background-color: #555555; }
-  </style>
-</head>
-<body>
-  <h1>ESP32 웹 서버</h1>
-  <p>GPIO 2 - 상태 %STATE%</p>
-  %BUTTON%
-</body>
-</html>
-)rawliteral";
-
-// Replaces placeholder with button section in your web page
-String processor(const String& var){
-  //Serial.println(var);
-  if(var == "STATE")
-  {
-    return output2State;
-  }
-  if(var == "BUTTON"){
-    String buttons = "";
-    
-    if (output2State == "off")
-    {
-      buttons += "<p><a href=\"/2/on\"> \
-                  <button class=\"button\">ON</button></a></p>";
-    }
-    else
-    {
-      buttons += "<p><a href=\"/2/off\"> \
-                  <button class=\"button button2\">OFF</button></a></p>";
-    }
-    return buttons;
-  }
-  return String();
+  server.send(200, "text/html", html);
 }
 
-void setup(){
-  // Serial port for debugging purposes
+void setup() {
   Serial.begin(115200);
-  delay(3000);
 
-  // 출력 변수를 출력으로 초기화
-  pinMode(output2, OUTPUT);
-  // 출력을 LOW로 설정
-  digitalWrite(output2, LOW);
-  
-  // SSID와 비밀번호로 Wi-Fi 네트워크에 연결
-  Serial.print("연결 중: ");
-  Serial.println(ssid);
   WiFi.begin(ssid, password);
+  Serial.println("Connecting to WiFi...");
   while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
+    delay(1000);
     Serial.print(".");
   }
-  // 로컬 IP 주소 출력 및 웹 서버 시작
+  Serial.println("Connected to WiFi");
+
+  server.on("/", handleRoot);
+
   Serial.println("");
-  Serial.println("Wi-Fi 연결됨.");
-  Serial.println("IP 주소: ");
+  Serial.println("WiFi connected.");
+  Serial.println("IP address: ");
   Serial.println(WiFi.localIP());
-  
-  // Route for root / web page
-  server.on("/", HTTP_GET, [](AsyncWebServerRequest *request){
-    request->send_P(200, "text/html", index_html, processor);
-  });
 
-  // Send a GET request to <ESP_IP>/2/on 
-  server.on("/2/on", HTTP_GET, [] (AsyncWebServerRequest *request) {
-    Serial.println("GPIO 2 ON");
-    output2State = "on";
-    digitalWrite(output2, HIGH);
-    request->send_P(200, "text/html", index_html, processor);
-  });
-
-  // Send a GET request to <ESP_IP>/2/off
-  server.on("/2/off", HTTP_GET, [] (AsyncWebServerRequest *request) {
-    Serial.println("GPIO 2 OFF");
-    output2State = "off";
-    digitalWrite(output2, LOW);
-    request->send_P(200, "text/html", index_html, processor);
-  });
-  
-  // Start server
   server.begin();
 }
 
 void loop() {
-
+  server.handleClient();
 }
-
 ```
 
 </details>
 
+폰트를 Arial, sans-serif로, 배경 색을 #f0f0f0로, 글자 색을 #9195ff로 변경했습니다. 
 
-3. 시리얼 모니터에 나온 IP 주소를 입력합니다.
-
-![image](https://github.com/202010112/hansei-web/assets/117960031/40e844db-eccc-40e2-9036-a48cb58fa984)
+성공하면 아래처럼 출력됩니다. 
 
 
+![KakaoTalk_20240409_185435656](https://github.com/202010112/hansei-web/assets/117960031/cc1076bd-b5c3-4077-b9ad-71a58f706ace)
 
