@@ -14,4 +14,16 @@
 [5주차_Web Server](https://github.com/202010112/hansei-web/wiki/5%EC%A3%BC%EC%B0%A8_Web-Server)
 
 
-[[7주차]](https://github.com/202010112/hansei-web/wiki/7%EC%A3%BC%EC%B0%A8)
+[7주차](https://github.com/202010112/hansei-web/wiki/7%EC%A3%BC%EC%B0%A8)
+
+
+[8주차](https://github.com/202010112/hansei-web/wiki/8%EC%A3%BC%EC%B0%A8)
+
+[9주차](https://github.com/202010112/hansei-web/wiki/9%EC%A3%BC%EC%B0%A8)
+
+[11주차](https://github.com/202010112/hansei-web/wiki/11%EC%A3%BC%EC%B0%A8)
+
+[12주차](https://github.com/202010112/hansei-web/wiki/12%EC%A3%BC)
+
+[13주차](https://github.com/202010112/hansei-web/wiki/13%EC%A3%BC%EC%B0%A8)
+
